@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Localizador Global</title>
+<link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="maps-page">
+
+<header class="header-corp">
+    <div class="header-container">
+        <div class="logo">Proyecto Multimedia</div>
+        <span class="nav-toggle" id="hamb">&#9776;</span>
+        <ul class="nav-menu" id="menu">
+            <li><a href="../index.html">Inicio</a></li>
+            <li class="has-submenu">
+                <a href="#">HTML & Web</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/html_basico.html">Tutorial HTML</a></li>
+                    <li><a href="../paginas/productos.html">Ejemplos de Productos</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Banco Digital</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/banco_tabla.html">Movimientos</a></li>
+                    <li><a href="../paginas/banco_miembros.html">Clientes</a></li>
+                </ul>
+            </li>
+            <li><a href="../paginas/galeria.html">Galería</a></li>
+            <li><a href="../paginas/operaciones.html">Operaciones</a></li>
+            <li class="has-submenu">
+                <a href="#">Formularios</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/matriculacion.html">Matriculación</a></li>
+                    <li><a href="../paginas/prueba.html">Formulario de Prueba</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">APIs</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/clima.html">Clima</a></li>
+                    <li><a href="../paginas/paises.html">Países</a></li>
+                    <li><a href="../paginas/pokemon.html">Pokémon</a></li>
+                    <li><a href="../paginas/rick_morty.html">Rick & Morty</a></li>
+                    <li><a href="../paginas/criptomonedas.html">Criptomonedas</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Multimedia</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/multimedia1.html">Mapas</a></li>
+                    <li><a href="../paginas/multimedia2.html">Videos YouTube</a></li>
+                    <li><a href="../paginas/multimedia3.html">Videos y Audios</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Red Social</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/redsocial.html">Posts</a></li>
+                    <li><a href="../paginas/comentarios.html">Comentarios</a></li>
+                    <li><a href="../paginas/noticias.html">Noticias</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Menús</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/menu1.html">Menú 1</a></li>
+                    <li><a href="../paginas/menu2.html">Menú 2</a></li>
+                    <li><a href="../paginas/menu3.html">Menú 3</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<main class="container maps-container">
+    <section class="map-section">
+        <h2>Explora cualquier ubicación</h2>
+        <p>Interactúa con el mapa para descubrir ciudades y lugares de interés alrededor del mundo. Arrastra, haz zoom y navega libremente.</p>
+
+        <div class="map-frame">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.0!2d-46.653!3d-23.550!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c0d7c34e3d%3A0x57c3d03aa74e6b35!2sSão%20Paulo%2C%20Brasil!5e0!3m2!1ses!2ses!4v1600000000000!5m2!1ses!2ses" 
+                width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="map-tips">
+            <h3>Consejos de uso</h3>
+            <ul>
+                <li>Usa el zoom para acercarte a calles y avenidas 🏙️</li>
+                <li>Activa el modo satélite para ver imágenes reales 🌐</li>
+                <li>Prueba la vista de terreno para montañas y elevaciones ⛰️</li>
+                <li>Combina con Google Street View para explorar a nivel calle 🚶‍♂️</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+  <footer>
+        &copy; Alejandro - 1/12/2025
+    </footer>
+
+<script>
+// MENU MÓVIL FUNCIONAL
+const hamb = document.getElementById('hamb');
+const menu = document.getElementById('menu');
+
+hamb.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    document.querySelectorAll('#menu li ul').forEach(ul => ul.classList.remove('submenu-open'));
+});
+
+document.querySelectorAll('#menu > li > a').forEach(item => {
+    item.addEventListener('click', e => {
+        const submenu = item.nextElementSibling;
+        if(submenu && submenu.tagName === 'UL'){
+            e.preventDefault();
+            document.querySelectorAll('#menu li ul').forEach(ul => {
+                if(ul !== submenu) ul.classList.remove('submenu-open');
+            });
+            submenu.classList.toggle('submenu-open');
+        }
+    });
+});
+
+window.addEventListener('resize', () => {
+    if(window.innerWidth > 768){
+        menu.classList.remove('open');
+        document.querySelectorAll('#menu li ul').forEach(ul => ul.classList.remove('submenu-open'));
+    }
+});
+</script>
+
+</body>
+</html>

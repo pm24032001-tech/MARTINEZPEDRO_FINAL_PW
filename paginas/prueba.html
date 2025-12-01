@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Registro</title>
+<link rel="stylesheet" href="../css/estilos.css">
+<script src="../js/formulario_prueba.js"></script>
+</head>
+<body class="prueba-page">
+
+
+<header class="header-corp">
+    <div class="header-container">
+        <div class="logo">Proyecto Multimedia</div>
+        <span class="nav-toggle" id="hamb">&#9776;</span>
+        <ul class="nav-menu" id="menu">
+            <li><a href="../index.html">Inicio</a></li>
+            <li class="has-submenu">
+                <a href="#">HTML & Web</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/html_basico.html">Tutorial HTML</a></li>
+                    <li><a href="../paginas/productos.html">Ejemplos de Productos</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Banco Digital</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/banco_tabla.html">Movimientos</a></li>
+                    <li><a href="../paginas/banco_miembros.html">Clientes</a></li>
+                </ul>
+            </li>
+            <li><a href="../paginas/galeria.html">Galería</a></li>
+            <li><a href="../paginas/operaciones.html">Operaciones</a></li>
+            <li class="has-submenu">
+                <a href="#">Formularios</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/matriculacion.html">Matriculación</a></li>
+                    <li><a href="../paginas/prueba.html">Formulario de Prueba</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">APIs</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/clima.html">Clima</a></li>
+                    <li><a href="../paginas/paises.html">Países</a></li>
+                    <li><a href="../paginas/pokemon.html">Pokémon</a></li>
+                    <li><a href="../paginas/rick_morty.html">Rick & Morty</a></li>
+                    <li><a href="../paginas/criptomonedas.html">Criptomonedas</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Multimedia</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/multimedia1.html">Mapas</a></li>
+                    <li><a href="../paginas/multimedia2.html">Videos YouTube</a></li>
+                    <li><a href="../paginas/multimedia3.html">Videos y Audios</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Red Social</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/redsocial.html">Posts</a></li>
+                    <li><a href="../paginas/comentarios.html">Comentarios</a></li>
+                    <li><a href="../paginas/noticias.html">Noticias</a></li>
+                </ul>
+            </li>
+            <li class="has-submenu">
+                <a href="#">Menús</a>
+                <ul class="submenu">
+                    <li><a href="../paginas/menu1.html">Menú 1</a></li>
+                    <li><a href="../paginas/menu2.html">Menú 2</a></li>
+                    <li><a href="../paginas/menu3.html">Menú 3</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<main class="container prueba-container">
+    <h2>Registro de Usuario</h2>
+    <p>Complete sus datos para registrarse en el sistema de forma segura y rápida.</p>
+
+    <div class="cards-prueba horizontal-cards">
+        <!-- Card Formulario -->
+        <div class="card prueba-card">
+            <h3>Datos de Acceso</h3>
+            <form id="pruebaForm">
+                <div class="input-group">
+                    <label for="correo">Correo Electrónico:</label>
+                    <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="pass">Contraseña:</label>
+                    <input type="password" id="pass" placeholder="Ingrese contraseña" required>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">Registrarse ✅</button>
+                    <button type="reset" class="btn-cancel">Limpiar ✖️</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Card Información -->
+        <div class="card info-card">
+            <h3>Información</h3>
+            <p>Al registrarse, podrá acceder a funciones exclusivas de la plataforma, recibir notificaciones y personalizar su perfil de usuario.</p>
+        </div>
+
+        <!-- Card Resultado -->
+        <div class="card resultado-card">
+            <h3>Confirmación</h3>
+            <div class="resultado-box">
+                <p id="pruebaResult">Aquí aparecerá la confirmación del registro.</p>
+            </div>
+        </div>
+    </div>
+</main>
+  <footer>
+        &copy; Alejandro - 1/12/2025
+    </footer>
+
+<script>
+// MENU MÓVIL FUNCIONAL
+const hamb = document.getElementById('hamb');
+const menu = document.getElementById('menu');
+
+hamb.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    document.querySelectorAll('#menu li ul').forEach(ul => ul.classList.remove('submenu-open'));
+});
+
+document.querySelectorAll('#menu > li > a').forEach(item => {
+    item.addEventListener('click', e => {
+        const submenu = item.nextElementSibling;
+        if(submenu && submenu.tagName === 'UL'){
+            e.preventDefault();
+            document.querySelectorAll('#menu li ul').forEach(ul => {
+                if(ul !== submenu) ul.classList.remove('submenu-open');
+            });
+            submenu.classList.toggle('submenu-open');
+        }
+    });
+});
+
+window.addEventListener('resize', () => {
+    if(window.innerWidth > 768){
+        menu.classList.remove('open');
+        document.querySelectorAll('#menu li ul').forEach(ul => ul.classList.remove('submenu-open'));
+    }
+});
+</script>
+
+</body>
+</html>

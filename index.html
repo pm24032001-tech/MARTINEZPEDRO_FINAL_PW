@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo Final</title>
+
+    <!-- 🟦 Aquí cambias al nuevo CSS -->
+    <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+<body>
+<header class="header-corp"> 
+    <div class="header-container">
+        <div class="logo">Proyecto Multimedia Pro</div>
+        <span class="nav-toggle" id="hamb">&#9776;</span>
+        <ul class="nav-menu" id="menu">
+          
+
+            <li class="has-submenu">
+                <a href="#">HTML & Web</a>
+                <ul class="submenu">
+                    <li><a href="paginas/html_basico.html">Tutorial HTML</a></li>
+                    <li><a href="paginas/productos.html">Ejemplos de Productos</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <a href="#">Banco Digital</a>
+                <ul class="submenu">
+                    <li><a href="paginas/banco_tabla.html">Movimientos Recientes</a></li>
+                    <li><a href="paginas/banco_miembros.html">Clientes Activos</a></li>
+                </ul>
+            </li>
+
+            <li><a href="paginas/galeria.html">Galería Visual</a></li>
+            <li><a href="paginas/operaciones.html">Gestión de Operaciones</a></li>
+
+            <li class="has-submenu">
+                <a href="#">Formularios</a>
+                <ul class="submenu">
+                    <li><a href="paginas/matriculacion.html">Inscripción de Usuarios</a></li>
+                    <li><a href="paginas/prueba.html">Formulario de Prueba</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <a href="#">APIs & Datos</a>
+                <ul class="submenu">
+                    <li><a href="paginas/clima.html">Información Climatológica</a></li>
+                    <li><a href="paginas/paises.html">Datos por País</a></li>
+                    <li><a href="paginas/pokemon.html">API Pokémon</a></li>
+                    <li><a href="paginas/rick_morty.html">Rick & Morty API</a></li>
+                    <li><a href="paginas/criptomonedas.html">Mercado de Criptomonedas</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <a href="#">Multimedia</a>
+                <ul class="submenu">
+                    <li><a href="paginas/multimedia1.html">Mapas Interactivos</a></li>
+                    <li><a href="paginas/multimedia2.html">Videos de YouTube</a></li>
+                    <li><a href="paginas/multimedia3.html">Videos & Audios</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <a href="#">Redes Sociales</a>
+                <ul class="submenu">
+                    <li><a href="paginas/redsocial.html">Últimos Posts</a></li>
+                    <li><a href="paginas/comentarios.html">Comentarios de Usuarios</a></li>
+                    <li><a href="paginas/noticias.html">Noticias y Actualizaciones</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <a href="#">Menús & Navegación</a>
+                <ul class="submenu">
+                    <li><a href="paginas/menu1.html">Menú Principal</a></li>
+                    <li><a href="paginas/menu2.html">Menú Secundario</a></li>
+                    <li><a href="paginas/menu3.html">Menú Auxiliar</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </div>
+</header>
+
+
+<main class="main-corp">
+    <main class="main-corp">
+
+    <!-- ==========================
+         MENSAJE DE BIENVENIDA
+    =========================== -->
+    <section class="welcome-user">
+        <div id="mensajeBienvenida" class="bienvenida-box">
+            Cargando bienvenida...
+        </div>
+    </section>
+
+    <section class="welcome-section">
+      <div class="feature-cards">
+    <div class="card">
+        HTML Básico
+        <p class="card-desc">Aprende la estructura fundamental de páginas web y cómo crear contenido digital.</p>
+    </div>
+    <div class="card">
+        Banco
+        <p class="card-desc">Consulta movimientos y administra la información de miembros de manera clara y segura.</p>
+    </div>
+    <div class="card">
+        Galería
+        <p class="card-desc">Visualiza imágenes y elementos multimedia de forma organizada y estética.</p>
+    </div>
+    <div class="card">
+        Operaciones
+        <p class="card-desc">Realiza cálculos interactivos y ejercicios prácticos de manera confiable.</p>
+    </div>
+    <div class="card">
+        Formularios
+        <p class="card-desc">Gestiona y completa formularios con facilidad, garantizando datos correctos.</p>
+    </div>
+</div>
+
+
+    </section>
+</main>
+
+
+    <footer>
+        &copy; Alejandro - 1/12/2025
+    </footer>
+
+    <!-- ===================
+         JS DEL MENÚ
+    ===================== -->
+    <script>
+        const hamb = document.getElementById('hamb');
+        const menu = document.getElementById('menu');
+
+        // Toggle menú principal móvil
+        hamb.addEventListener('click', () => {
+            menu.classList.toggle('open');
+
+            if(menu.classList.contains('open')){
+                document.querySelectorAll('#menu li ul')
+                .forEach(ul => ul.classList.remove('submenu-open'));
+            }
+        });
+
+        // Submenús en móvil
+        document.querySelectorAll('#menu > li > a').forEach(item => {
+            item.addEventListener('click', e => {
+                const submenu = item.nextElementSibling;
+                if(submenu && submenu.tagName === 'UL'){
+                    e.preventDefault();
+
+                    document.querySelectorAll('#menu li ul').forEach(ul => {
+                        if(ul !== submenu) ul.classList.remove('submenu-open');
+                    });
+
+                    submenu.classList.toggle('submenu-open');
+                }
+            });
+        });
+
+        // Reset al cambiar tamaño
+        window.addEventListener('resize', () => {
+            if(window.innerWidth > 768){
+                menu.classList.remove('open');
+                document.querySelectorAll('#menu li ul')
+                .forEach(ul => ul.classList.remove('submenu-open'));
+            }
+        });
+
+        // Hover con tiempo aumentado
+        document.querySelectorAll('#menu > li').forEach(li => {
+            let timeout;
+            li.addEventListener('mouseenter', () => {
+                const submenu = li.querySelector('ul');
+                if(submenu){
+                    clearTimeout(timeout);
+                    submenu.style.display = 'flex';
+                }
+            });
+            li.addEventListener('mouseleave', () => {
+                const submenu = li.querySelector('ul');
+                if(submenu){
+                    timeout = setTimeout(() => {
+                        submenu.style.display = 'none';
+                    }, 400); // más tiempo
+                }
+            });
+        });
+    </script>
+
+    <script src="js/bienvenida.js"></script>
+
+</body>
+</html>
